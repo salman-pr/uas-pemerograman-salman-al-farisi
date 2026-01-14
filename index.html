@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Absensi Face Recognition</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Face API (Required) -->
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <div class="background-decor-1"></div>
+    <div class="background-decor-2"></div>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Inisialisasi Sistem AI...</p>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <i class="bi bi-camera-reels-fill" style="color: var(--accent-light);"></i>
+                <h1>Absensi<span style="color: var(--primary-light);">Cerdas</span></h1>
+            </div>
+            <p>Sistem Deteksi Kehadiran Berbasis Wajah</p>
+        </header>
+
+        <div class="app-grid">
+            <!-- Left Side: Camera & Controls -->
+            <div class="webcam-section">
+                <!-- Camera Card -->
+                <div class="card glass-effect">
+                    <div class="card-header">
+                        <h2><i class="bi bi-camera-video"></i> Kamera Absensi</h2>
+                        <span class="live-indicator"><span class="dot"></span> LIVE</span>
+                    </div>
+
+                    <div class="video-container">
+                        <video id="video" autoplay muted></video>
+                        <canvas id="overlay"></canvas>
+                        <div class="scan-line"></div>
+                        <div class="corner-border top-left"></div>
+                        <div class="corner-border top-right"></div>
+                        <div class="corner-border bottom-left"></div>
+                        <div class="corner-border bottom-right"></div>
+                    </div>
+
+                    <div class="status-box">
+                        <p id="status-message">Menunggu inisialisasi...</p>
+                    </div>
+
+                    <div class="controls-grid">
+                        <button id="btn-start" class="btn btn-primary">
+                            <i class="bi bi-power"></i> Mulai Absensi
+                        </button>
+                        <button id="btn-register-mode" class="btn btn-outline">
+                            <i class="bi bi-person-plus"></i> Registrasi
+                        </button>
+                        <button id="btn-reset" class="btn btn-danger-soft">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Registration Panel (Hidden by default) -->
+                <div id="registration-panel" class="card glass-effect registration-panel">
+                    <div class="card-header">
+                        <h2><i class="bi bi-person-badge"></i> Panel Registrasi</h2>
+                    </div>
+                    <div class="panel-body">
+                        <p class="subtitle">Pilih nama mahasiswa untuk mendaftarkan wajah baru.</p>
+
+                        <div class="form-group">
+                            <label>Identitas Mahasiswa:</label>
+                            <div class="select-wrapper">
+                                <i class="bi bi-person-lines-fill"></i>
+                                <select id="select-student">
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="btn-capture" class="btn btn-success">
+                                <i class="bi bi-camera"></i> Ambil Foto
+                            </button>
+                            <button id="btn-clear-data" class="btn btn-text-danger">
+                                <i class="bi bi-trash"></i> Hapus Semua Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Student List -->
+            <div class="table-container card glass-effect">
+                <div class="card-header table-header-flex">
+                    <div>
+                        <h2><i class="bi bi-table"></i> Log Kehadiran</h2>
+                        <span class="class-badge">IF-2023</span>
+                    </div>
+                    <div class="search-box">
+                        <!-- Placeholder for visual purposes -->
+                        <i class="bi bi-search"></i>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th width="10%">No</th>
+                                <th>Mahasiswa</th>
+                                <th>Kelas</th>
+                                <th>Status</th>
+                                <th>Waktu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
